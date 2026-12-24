@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-24
+
+### Changed
+
+- fix(manifest): widen engines.dsh upper bound from <0.3.0 to <0.4.0-0
+
 ## [0.1.5] - 2026-11-22
 
 
