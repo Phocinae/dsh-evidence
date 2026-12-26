@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-26
+
+- fix(deps): widen @deepseek-ai/cordis peer range to cover 4.2.2-alpha.3
+
 ## [0.1.6] - 2026-12-24
 
 ### Changed
