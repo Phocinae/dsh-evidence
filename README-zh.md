@@ -200,3 +200,7 @@ npm run verify:artifacts   # 检查 npm publish 真正会发出去的东西
 ## 许可
 
 Apache-2.0。
+
+## DSH 兼容性
+
+- 已适配 **DeepSeek Harness `0.4.0-rc.1`**（Cordis 4.x 生命周期与插件契约，`engines.dsh`: `>=0.2.1-0 <0.5.0-0 || >=0.2.3-0 <0.5.0-0`）。

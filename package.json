@@ -33,13 +33,17 @@
     "README-zh.md",
     "ARCHITECTURE.md",
     "CHANGELOG.md",
-    "LICENSE"
+    "LICENSE",
+    "README-en.md"
   ],
   "dsh": {
     "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
-    }
+    },
+    "capabilities": [
+      "tools:register"
+    ]
   },
   "keywords": [
     "deepseek-harness",
@@ -52,7 +56,8 @@
     "fail-closed",
     "deterministic",
     "no-network",
-    "phocinae"
+    "phocinae",
+    "perrylink"
   ],
   "engines": {
     "node": "^22.19.0 || >=24.0.0",

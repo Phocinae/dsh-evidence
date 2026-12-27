@@ -89,21 +89,50 @@ export function createPlugin(ctx, options = {}) {
 
   // Record first: the gate is only as honest as this ledger.
   ctx.on('tools/post-execute', (payload) => {
+    if (ctx.fiber?.signal?.aborted) return undefined
     ledger.record(payload)
     return undefined
   })
 
   ctx.inject(['tools'], (toolCtx) => {
-    for (const tool of createTools(config, ledger)) {
-      toolCtx.tools.register(tool)
+    const registerTools = () => {
+      const disposers = []
+      for (const tool of createTools(config, ledger)) {
+        const dispose = toolCtx.tools.register(tool)
+        if (typeof dispose === 'function') disposers.push(dispose)
+      }
+      return () => {
+        for (let i = disposers.length - 1; i >= 0; i -= 1) {
+          disposers[i]()
+        }
+      }
+    }
+    if (typeof toolCtx.effect === 'function') {
+      toolCtx.effect(registerTools, 'dsh-preclaim: tools')
+    } else {
+      registerTools()
     }
   })
 
   ctx.inject(['skills'], (skillCtx) => {
-    skillCtx.skills.register(createSkill(config, ledger))
+    const registerSkill = () => {
+      const dispose = skillCtx.skills.register(createSkill(config, ledger))
+      return () => {
+        if (typeof dispose === 'function') dispose()
+      }
+    }
+    if (typeof skillCtx.effect === 'function') {
+      skillCtx.effect(registerSkill, 'dsh-preclaim: skill')
+    } else {
+      registerSkill()
+    }
   })
 
-  ctx.on('tools/pre-execute', createPreExecuteGate(config, ledger, logger, cwd))
+  const preExecuteGate = createPreExecuteGate(config, ledger, logger, cwd)
+  ctx.on('tools/pre-execute', (payload, next) => {
+    if (ctx.fiber?.signal?.aborted) return next()
+    return preExecuteGate(payload, next)
+  })
 
   return { config, ledger }
 }
