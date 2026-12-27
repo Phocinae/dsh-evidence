@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-27
+
+- Compatibility: support DeepSeek Harness `0.4.0-rc.1` and Node `>=24.9.0 <25 || >=26.13.1`.
+
 ## [0.1.7] - 2026-12-26
 
 - fix(deps): widen @deepseek-ai/cordis peer range to cover 4.2.2-alpha.3
