@@ -1,6 +1,6 @@
 # dsh-preclaim
 
-[简体中文](README.md) · [English](README-en.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 > **Repository name vs package name:** the repo is `dsh-evidence`; the npm package is `dsh-preclaim`. They are the same plugin.
 
@@ -33,7 +33,7 @@ Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
 ## Quick start
 
 ```sh
-dsh plugin --profile web add dsh-preclaim@0.1.7
+dsh plugin --profile <name> add dsh-preclaim
 ```
 
 evidence_status / the pre-execute gate is now available; The gate records what ran in the session and checks a commit/push/README claim against that ledger before it is written.
@@ -67,7 +67,7 @@ implementation details:
 ## Install
 
 ```sh
-dsh plugin --profile <name> add dsh-preclaim@0.1.7
+dsh plugin --profile <name> add dsh-preclaim
 ```
 
 The bundled patch arms the gate on activation. Every key has a default, so it
@@ -160,6 +160,8 @@ Set `decision: deny` to refuse outright instead of asking.
         pushMessageLimit: 20
 ```
 
+Configuration keys cover `triggerTools` (watched tools), `readmeGlobs` (README-shaped document patterns), `decision` (`review` or `deny`), `audit` (audit logging flag), `ledgerLimit` (in-memory ledger cap), and `pushMessageLimit` (max commits checked per push).
+
 There is deliberately **no** configuration value that lets an unbacked claim
 through. `decision` chooses between asking and refusing, and nothing else — a gate
 with an off switch is a gate that gets switched off. `resolveConfig` throws on
@@ -230,6 +232,7 @@ optional peer.
 ```sh
 npm test                  # 64 tests, no host required
 npm run verify:artifacts   # what npm publish would actually ship
+npm run check:readmes     # verify 11-language README sync and config parity
 ```
 
 The suite covers shell parsing (ANSI, quoting, operators, `-C`, read-only verbs,

@@ -8,7 +8,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-evidence?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-evidence?ref=badge)
 
-[简体中文](README.md) · [English](README-en.md)
+[简体中文](README.md) · [繁體中文](README-zh-TW.md) · [English](README-en.md) · [日本語](README-ja.md) · [한국어](README-ko.md) · [हिन्दी](README-hi.md) · [Español](README-es.md) · [Português](README-pt.md) · [Français](README-fr.md) · [Deutsch](README-de.md) · [Русский](README-ru.md)
 
 **提交信息里写「测试通过」是一个主张。这个插件拿它跟本次会话真正跑过的东西比对 ——
 对不上就拦下来。**
@@ -35,7 +35,13 @@ $ git commit -m "fix: parser handles empty input; tests pass"
 > `scripts/verify-artifacts.mjs` 会让构建失败。
 
 
-### 装完后第一句试试
+## 快速上手
+
+```sh
+dsh plugin --profile <name> add dsh-preclaim
+```
+
+装完后即可使用 `evidence_status` 工具与 `tools/pre-execute` 证据门禁；第一句试试：
 
 > 使用 dsh-preclaim 对当前工作区执行一次快速检查并输出结构化摘要。
 
@@ -62,7 +68,7 @@ $ git commit -m "fix: parser handles empty input; tests pass"
 ## 安装
 
 ```sh
-dsh plugin --profile <name> add dsh-preclaim@0.1.7
+dsh plugin --profile <name> add dsh-preclaim
 ```
 
 bundle 补丁在激活时即武装。**每个键都有默认值**，零配置就能用。
@@ -148,6 +154,8 @@ README 是项目声明「我做什么、它能不能跑」的地方。普通源�
         pushMessageLimit: 20
 ```
 
+配置项包括 `triggerTools`（监听的工具列表）、`readmeGlobs`（README 类文档匹配规则）、`decision`（`review` 或 `deny`）、`audit`（审计记录开关）、`ledgerLimit`（会话台账上限）与 `pushMessageLimit`（单次 push 核对提交数上限）。
+
 **刻意没有**任何一个能让「没被支撑的主张」通过的配置值。
 `decision` 只在「询问」和「拒绝」之间选，别的什么都不行 ——
 **带关闸的门一定会被关掉**。`resolveConfig` 对 `decision: allow` 直接抛错。
@@ -206,6 +214,7 @@ Node `^22.19.0 || >=24.0.0`。零运行时依赖。`@deepseek-ai/cordis` 是可�
 ```sh
 npm test                  # 64 条测试，不需要主机
 npm run verify:artifacts   # 检查 npm publish 真正会发出去的东西
+npm run check:readmes     # 校验 11 语 README 同步与配置项一致
 ```
 
 覆盖 shell 解析（ANSI、引号、操作符、`-C`、只读动词、dry-run 抑制）、主张表、

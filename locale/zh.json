@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-preclaim 证据门禁",
+    "summary": "确定性提交与 README 主张证据门禁：不调模型、不联网，核对主张与会话真实运行台账。",
+    "detail": "docs/MARKET-zh.md"
+  }
+}

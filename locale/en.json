@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "dsh-preclaim Evidence Gate",
+    "summary": "Deterministic pre-claim gate for git commits, pushes, and README edits against session execution evidence. No model, no network.",
+    "detail": "docs/MARKET-en.md"
+  }
+}
